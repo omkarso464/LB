@@ -1,0 +1,114 @@
+class node
+{
+    public int data;
+    public node next;
+    public node prev;
+
+    public node(int no)
+    {
+        data = no;
+        next = null;
+        prev = null;
+    }
+}
+
+class DoublyCL
+{
+    public node first;
+    public node last;
+    public int iCount;
+
+    public DoublyCL()
+    {
+        System.out.println("LL obj get created");
+
+        first = null;
+        last = null;
+        iCount = 0;
+    }
+
+    public void InsertFirst(int iNo)
+    {
+        node newn = null;
+
+        newn = new node(iNo);
+
+        if((first == null)&&(last == null))
+        {
+            first = newn;
+            last = newn;
+        }
+        else
+        {
+            newn.next = first;
+            first.prev = newn;
+            first = newn;
+        }
+        last.next = first;
+        first.prev = last;
+    }
+    public void InsertLast(int iNo)
+    {
+        node newn = null;
+
+        newn = new node(iNo);
+
+        if((first == null)&&(last == null))
+        {
+            first = newn;
+            last = newn;
+        }
+        else
+        {
+            last.next = newn;
+            newn.prev = last;
+            last = newn;
+        }
+        last.next = first;
+        first.prev = last;
+    }
+    public void InsertAtPos(int iNo, int iPos)
+    {}
+    public void DeleteFirst(int iNo)
+    {}
+    public void DeleteLast(int iNo)
+    {}
+    public void DeleteAtPos(int iNo, int iPos)
+    {}
+    public void Display()
+    {}
+    public int Count()
+    {
+        return iCount;
+    }
+    
+
+    
+}
+
+class program571 {
+
+    public static void main(String A[]) 
+    {
+        
+        DoublyCL obj = new DoublyCL();
+        int iRet = 0;
+
+        obj.InsertFirst(51);
+        obj.InsertFirst(21);
+        obj.InsertFirst(11);
+
+        obj.InsertLast(101);
+        obj.InsertLast(111);
+        obj.InsertLast(121);
+
+        obj.Display();
+
+        iRet = obj.Count();
+        System.out.println("Number of elements are :"+ iRet);
+
+        
+
+    }
+    
+}
